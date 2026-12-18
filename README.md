@@ -2,15 +2,13 @@
 
 # 🔷 TRUTHCHAIN AI
 
-### AI-Powered Media Detection & Blockchain Verification Platform
+### AI-Powered Media Detection & Blockchain Verification
 
-<p>
-  Detect AI-generated media. Verify digital authenticity.
-  <br>
-  Secure verification records with blockchain technology.
-</p>
+<img src="docs/images/truthchain-dashboard.webp"
+     alt="TRUTHCHAIN AI Dashboard"
+     width="100%">
 
-<br>
+</div>
 
 <img src="docs/images/truthchain-dashboard.webp"
      alt="TRUTHCHAIN AI Dashboard"
