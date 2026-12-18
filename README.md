@@ -4,12 +4,19 @@
 
 ### AI-Powered Media Detection & Blockchain Verification
 
-<img src="docs/images/truthchain-dashboard.webp"
-     alt="TRUTHCHAIN AI Dashboard"
+<p>
+  Detect AI-generated media. Verify digital authenticity.
+  <br>
+  Secure verification records with blockchain technology.
+</p>
+
+<br>
+
+<img src="./docs/images/truthchain-dashboard.webp"
+     alt="TRUTHCHAIN AI Dashboard Preview"
      width="100%">
 
-</div>
-
+<br><br>
 
 <p>
   <img src="https://img.shields.io/badge/Next.js-14.2.15-black?style=for-the-badge&logo=next.js" alt="Next.js">
@@ -17,6 +24,8 @@
   <img src="https://img.shields.io/badge/Python-FastAPI-009688?style=for-the-badge&logo=fastapi" alt="FastAPI">
   <img src="https://img.shields.io/badge/ONNX-Runtime-005CED?style=for-the-badge" alt="ONNX Runtime">
 </p>
+
+</div>
 
 <p>
   <img src="https://img.shields.io/badge/Blockchain-Polygon_Amoy-8247E5?style=for-the-badge&logo=polygon" alt="Polygon">
