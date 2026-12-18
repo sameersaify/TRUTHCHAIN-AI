@@ -12,7 +12,7 @@
 
 <br>
 
-<img src="./docs/images/truthchain-dashboard.webp"
+<img src="./docs/images/truthchain-dashboard.webp.png"
      alt="TRUTHCHAIN AI Dashboard Preview"
      width="100%">
 
