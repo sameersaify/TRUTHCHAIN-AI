@@ -10,12 +10,6 @@
 
 </div>
 
-<img src="docs/images/truthchain-dashboard.webp"
-     alt="TRUTHCHAIN AI Dashboard"
-     width="100%"
-     style="border-radius: 12px;">
-
-<br><br>
 
 <p>
   <img src="https://img.shields.io/badge/Next.js-14.2.15-black?style=for-the-badge&logo=next.js" alt="Next.js">
