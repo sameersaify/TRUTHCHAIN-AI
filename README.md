@@ -1,474 +1,142 @@
-# TRUTHCHAIN AI
+<div align="center">
 
-**AI-generated media detection with blockchain-backed verification.**
+# 🔷 TRUTHCHAIN AI
 
-TRUTHCHAIN AI is a web application designed to help users analyze
-digital images and videos for signs of AI generation or manipulation,
-review scan results, and associate verification records with a
-blockchain registry.
+### AI-Powered Media Detection & Blockchain Verification Platform
 
-> **Project status:** Active development. Detection results are
-> model-based indicators, not a guarantee of authenticity. Always
-> interpret scores in context and verify important content
-> independently.
+<p>
+  Detect AI-generated media. Verify digital authenticity.
+  <br>
+  Secure verification records with blockchain technology.
+</p>
 
-------------------------------------------------------------------------
+<br>
 
-## Table of Contents
+<img src="docs/images/truthchain-dashboard.webp"
+     alt="TRUTHCHAIN AI Dashboard"
+     width="100%"
+     style="border-radius: 12px;">
 
--   [Overview](#overview)
--   [Key Features](#key-features)
--   [System Architecture](#system-architecture)
--   [Technology Stack](#technology-stack)
--   [Repository Structure](#repository-structure)
--   [Getting Started](#getting-started)
--   [Environment Configuration](#environment-configuration)
--   [Running the Application](#running-the-application)
--   [Deployment](#deployment)
--   [Blockchain](#blockchain)
--   [Security Notes](#security-notes)
--   [Limitations](#limitations)
--   [Roadmap](#roadmap)
--   [Contributing](#contributing)
--   [License](#license)
+<br><br>
 
-------------------------------------------------------------------------
+<p>
+  <img src="https://img.shields.io/badge/Next.js-14.2.15-black?style=for-the-badge&logo=next.js" alt="Next.js">
+  <img src="https://img.shields.io/badge/React-TypeScript-blue?style=for-the-badge&logo=react" alt="React">
+  <img src="https://img.shields.io/badge/Python-FastAPI-009688?style=for-the-badge&logo=fastapi" alt="FastAPI">
+  <img src="https://img.shields.io/badge/ONNX-Runtime-005CED?style=for-the-badge" alt="ONNX Runtime">
+</p>
 
-## Overview
+<p>
+  <img src="https://img.shields.io/badge/Blockchain-Polygon_Amoy-8247E5?style=for-the-badge&logo=polygon" alt="Polygon">
+  <img src="https://img.shields.io/badge/Authentication-Supabase-3ECF8E?style=for-the-badge&logo=supabase" alt="Supabase">
+  <img src="https://img.shields.io/badge/Deployment-Vercel-black?style=for-the-badge&logo=vercel" alt="Vercel">
+  <img src="https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge&logo=render" alt="Render">
+</p>
 
-The rapid growth of generative AI makes it increasingly difficult to
-distinguish synthetic media from authentic content. TRUTHCHAIN AI brings
-together machine-learning-based media analysis and blockchain-backed
-record verification in one application.
+<br>
 
-The platform is organized around three components:
+[Live Demo](https://truthchain-ai.vercel.app/) •
+[Report a Bug](https://github.com/sameersaify/TRUTHCHAIN-AI/issues) •
+[Request a Feature](https://github.com/sameersaify/TRUTHCHAIN-AI/issues)
 
-1.  **Media analysis** --- a user submits an image or video for analysis
-    by the backend detection pipeline.
-2.  **Results and history** --- the frontend presents analysis
-    information and provides application pages for reviewing scans.
-3.  **Verification registry** --- blockchain integration supports
-    registering and checking verification records.
+</div>
 
-The project uses a Next.js frontend, a FastAPI backend, an ONNX Runtime
-inference pipeline, Supabase authentication, and a Polygon Amoy
-smart-contract deployment.
+---
 
-## Key Features
+## 🌐 About The Project
 
--   **AI-media analysis:** Analyze supported image and video inputs
-    using the configured detection pipeline.
--   **Detection score:** Present a model-derived score to help interpret
-    the analysis. It should not be treated as a calibrated probability
-    unless separately validated.
--   **Scan results:** View individual scan results.
--   **Scan history:** Access the application's history interface.
--   **Blockchain-backed verification:** Connect verification records to
-    the TruthChain registry deployed on Polygon Amoy.
--   **Verification pages:** Access verification workflows and
-    certificate-oriented result pages.
--   **User authentication:** Supabase email authentication is used by
-    the frontend when configured.
--   **Admin area:** Includes separate admin pages and backend
-    admin-authentication configuration.
+**TRUTHCHAIN AI** is an AI-powered digital media verification platform designed to help identify potentially AI-generated or manipulated media.
 
-## System Architecture
+It combines machine-learning-based detection with blockchain technology to create a transparent and verifiable record of analysis results.
 
-``` text
-┌─────────────────────────────┐
-│       User's Browser        │
-│       Next.js Frontend      │
-│  Login · Dashboard · Scan   │
-│  History · Verification    │
-└──────────────┬──────────────┘
-               │ HTTPS / API requests
-               ▼
-┌─────────────────────────────┐
-│        FastAPI Backend      │
-│  Request handling · Auth    │
-│  Detection · Verification  │
-└──────────────┬──────────────┘
-               │
-       ┌───────┴────────┐
-       ▼                ▼
-┌───────────────┐  ┌──────────────────┐
-│ ONNX Runtime  │  │ Polygon Amoy     │
-│ CPU inference │  │ TruthChain       │
-│ Media model   │  │ Registry contract│
-└───────────────┘  └──────────────────┘
+The platform aims to address the growing challenge of digital misinformation by combining AI detection, cryptographic fingerprinting, and decentralized verification.
 
-          Supabase
-     Email authentication
-```
+### 🎯 Our Mission
 
-### Detection pipeline
+To make digital content more transparent, trustworthy, and verifiable through the power of Artificial Intelligence and Blockchain.
 
-The backend uses an ONNX Runtime CPU inference path with an INT8 model
-from the CommunityForensics DeepfakeDet-ViT family. The model is loaded
-from the backend's detection-model assets.
+---
 
-Model output is processed by the application and surfaced by the
-frontend as a detection result. The output is a model score and must not
-automatically be interpreted as a scientifically validated probability
-of AI generation.
+## ✨ Key Features
 
-## Technology Stack
+| Feature | Description |
+|---|---|
+| 🤖 AI Detection | Analyze supported media using an AI detection model. |
+| 📊 Detection Score | View model-generated scores and analysis results. |
+| 🔐 Digital Fingerprinting | Generate SHA-256 fingerprints for files and reports. |
+| ⛓️ Blockchain Registry | Register verification records on Polygon Amoy. |
+| 🔎 Certificate Verification | Verify registered records using certificate IDs. |
+| 👤 User Authentication | Secure email authentication using Supabase. |
+| 📁 Scan History | Access previously generated analysis results. |
+| 🛡️ Admin Dashboard | Dedicated administration interface. |
 
-  Layer                Technology
-  -------------------- -----------------------------------------
-  Frontend             Next.js 14, React, TypeScript
-  Styling              Tailwind CSS
-  Backend API          Python, FastAPI
-  Model inference      ONNX Runtime (CPU)
-  Detection model      CommunityForensics DeepfakeDet-ViT INT8
-  Authentication       Supabase Auth
-  Smart contracts      Solidity, Hardhat
-  Blockchain network   Polygon Amoy testnet
-  Frontend hosting     Vercel
-  Backend hosting      Render
+---
 
-## Repository Structure
+## ⚙️ How It Works
 
-The repository is organized into frontend, backend, and blockchain
-components. A simplified view:
+<div align="center">
 
-``` text
-TRUTHCHAIN-AI/
-├── backend/
-│   ├── main.py
-│   └── detection/
-│       └── models/
-│           └── model_int8.onnx
-├── frontend/
-│   ├── app/
-│   │   ├── admin/
-│   │   ├── dashboard/
-│   │   ├── detector/
-│   │   ├── history/
-│   │   ├── login/
-│   │   └── verify/
-│   ├── components/
-│   └── ...
-├── blockchain/
-│   ├── contracts/
-│   └── ...
-└── README.md
-```
+| Step | Process | Description |
+|:---:|---|---|
+| 01 | 📤 Upload | Upload a supported image. |
+| 02 | 🧠 Analyze | The detection model analyzes the uploaded media. |
+| 03 | 🔐 Fingerprint | Generate SHA-256 hashes for the file and report. |
+| 04 | ⛓️ Register | Register the hashes on the Polygon Amoy blockchain, when selected. |
+| 05 | 🔎 Verify | Verify the registered information using its certificate ID. |
 
-This is an overview rather than a complete file listing. Individual
-files and scripts may differ as the project evolves.
+</div>
 
-## Getting Started
+---
 
-### Prerequisites
-
-Install the following before running the project:
-
--   Git
--   Node.js and npm
--   Python 3
--   A Python virtual environment
--   Access to a Supabase project for email authentication
--   A Polygon Amoy RPC endpoint and funded test wallet if you intend to
-    use blockchain features
-
-The commands below assume a Linux/WSL terminal and that the repository
-is cloned locally.
-
-### 1. Clone the repository
-
-``` bash
-git clone https://github.com/sameersaersaify/TRUTHCHAIN-AI.git
-cd TRUTHCHAIN-AI
-```
-
-If the repository URL above does not match your configured Git remote,
-use the clone URL shown on your Git hosting page.
-
-### 2. Set up the frontend
-
-``` bash
-cd frontend
-npm install
-```
-
-Create the local environment file:
-
-``` bash
-cp .env.example .env.local
-```
-
-If the repository does not contain an `.env.example`, create
-`frontend/.env.local` manually and add the variables listed in
-[Environment Configuration](#environment-configuration).
-
-Run the development server:
-
-``` bash
-npm run dev
-```
-
-The frontend is typically available at:
-
-``` text
-http://localhost:3000
-```
-
-### 3. Set up the backend
-
-Open a second terminal:
-
-``` bash
-cd backend
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-Install the backend dependencies using the dependency file present in
-the backend directory. For example, if it contains `requirements.txt`:
-
-``` bash
-pip install -r requirements.txt
-```
-
-Configure the backend environment variables required by your deployment
-and local configuration, then start the API:
-
-``` bash
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
-```
-
-The backend health endpoint can be checked at:
-
-``` text
-http://localhost:8000/health
-```
-
-### 4. Configure blockchain development (optional)
-
-The blockchain component uses Hardhat and Solidity. Install its
-dependencies from the blockchain project directory:
-
-``` bash
-cd blockchain
-npm install
-```
-
-Use the scripts declared in `blockchain/package.json` for compiling,
-testing, and deploying contracts. Keep deployment keys and RPC
-credentials in environment variables; never commit them.
-
-## Environment Configuration
-
-Environment files should remain local and must not be committed to Git.
+## 🛠️ Technology Stack
 
 ### Frontend
+- Next.js 14
+- React
+- TypeScript
+- Tailwind CSS
 
-Create `frontend/.env.local` with the following variables:
+### Backend & AI
+- Python
+- FastAPI
+- ONNX Runtime
+- CommunityForensics DeepfakeDet-ViT INT8
 
-``` dotenv
-# FastAPI backend base URL. Do not append /health.
-NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+### Blockchain
+- Solidity
+- Hardhat
+- Polygon Amoy Testnet
 
-# Supabase project configuration (public client values only).
-NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLIC_ANON_OR_PUBLISHABLE_KEY
-```
+### Authentication & Deployment
+- Supabase Authentication
+- Vercel
+- Render
 
-For production, set `NEXT_PUBLIC_API_BASE_URL` to the deployed backend
-base URL and configure the two Supabase variables in the hosting
-provider's project environment settings.
+---
 
-**Important:** Only use the Supabase public anon/publishable key in a
-`NEXT_PUBLIC_` variable. Never expose a Supabase `service_role` key or
-secret key in frontend code.
+## 🏗️ System Architecture
 
-### Backend
-
-The backend requires environment configuration for the services enabled
-in your deployment. Depending on the selected features, this can
-include:
-
--   CORS allowed frontend origins
--   Admin authentication settings
--   Polygon Amoy RPC URL
--   Deployed registry contract address
--   Blockchain signer/private key or registrar configuration
-
-Use the exact variable names expected by the backend source and
-deployment configuration. Do not guess variable names, commit `.env`
-files, or paste secrets into issues or chat.
-
-## Running the Application
-
-For local development, run the backend and frontend in separate
-terminals:
-
-**Terminal 1 --- Backend**
-
-``` bash
-cd backend
-source .venv/bin/activate
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
-```
-
-**Terminal 2 --- Frontend**
-
-``` bash
-cd frontend
-npm run dev
-```
-
-Open `http://localhost:3000` in your browser.
-
-For a production frontend build:
-
-``` bash
-cd frontend
-npm run build
-```
-
-To run the production frontend locally after building:
-
-``` bash
-npm start
-```
-
-## Deployment
-
-The current deployment arrangement uses:
-
--   **Frontend:** Vercel
--   **Backend:** Render
--   **Blockchain:** Polygon Amoy testnet
-
-### Frontend deployment checklist
-
-1.  Import the repository into Vercel.
-2.  Set the frontend project root directory to `frontend`.
-3.  Configure the required frontend environment variables.
-4.  Ensure the production API base URL points to the deployed backend.
-5.  Deploy and confirm that the deployment status is `Ready`.
-
-### Backend deployment checklist
-
-1.  Create a Python web service using the `backend` directory as the
-    service root.
-
-2.  Install dependencies from the backend dependency file.
-
-3.  Use the application start command configured for the service, for
-    example:
-
-    ``` bash
-    uvicorn main:app --host 0.0.0.0 --port $PORT
-    ```
-
-4.  Add the backend environment variables through the hosting provider's
-    secret/environment settings.
-
-5.  Confirm that the `/health` endpoint returns a healthy response.
-
-6.  Configure CORS to allow the deployed frontend origin.
-
-### Supabase authentication checklist
-
-1.  Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-    to the Vercel project.
-2.  Apply them to the Production environment (and Preview if required).
-3.  Redeploy after changing environment variables.
-4.  Configure the Supabase authentication Site URL and allowed redirect
-    URLs for the deployed application.
-5.  Test the email sign-in flow using an account you control.
-
-## Blockchain
-
-TRUTHCHAIN AI integrates with a Solidity registry contract on the
-Polygon Amoy testnet.
-
--   **Network:** Polygon Amoy
--   **Chain ID:** `80002`
--   **Registry contract:** `0xe5daf2f01729854fdbE7CD48A571b8feB7842491`
-
-The registry is intended to provide an on-chain reference for
-verification records. Blockchain registration does not prove that the
-underlying media is authentic; it provides a tamper-evident record of
-the registered data.
-
-Testnet assets have no equivalent guarantee of real-world monetary
-value. Confirm the active network and contract address before submitting
-transactions.
-
-## Security Notes
-
--   Never commit `.env`, `.env.local`, private keys, JWT secrets, admin
-    passwords, or service-role credentials.
--   Keep privileged credentials on the backend only.
--   Use Supabase public anon/publishable credentials only in
-    browser-exposed variables.
--   Restrict CORS to the frontend origins you actually use.
--   Validate uploaded files on the backend, including file type and
-    size.
--   Treat uploaded media and model outputs as untrusted input.
--   Use HTTPS for production frontend, backend, and authentication
-    redirects.
--   Rotate any credential that has been accidentally exposed.
--   Do not use development authentication settings in a public
-    production deployment.
-
-## Limitations
-
--   AI-media detectors can produce false positives and false negatives.
--   Detection scores depend on the model, preprocessing, input quality,
-    and media characteristics.
--   A detection score is not a legal determination or proof of
-    authenticity.
--   Blockchain registration proves that a record was registered, not
-    that the submitted media is genuine.
--   The Polygon Amoy deployment is a testnet deployment, not a
-    production-mainnet guarantee.
--   Performance and supported file formats depend on the current backend
-    implementation and deployment resources.
-
-## Roadmap
-
-Potential areas for continued development:
-
--   Expand and independently evaluate the detection dataset.
--   Calibrate model scores and publish transparent evaluation metrics.
--   Improve detection support for different image and video formats.
--   Add robust upload validation, rate limiting, and abuse protection.
--   Improve scan-history filtering and result explainability.
--   Add automated backend, frontend, and smart-contract tests.
--   Strengthen production authentication, monitoring, and deployment
-    checks.
--   Document API endpoints and smart-contract interfaces.
-
-## Contributing
-
-Contributions, bug reports, and suggestions are welcome.
-
-1.  Fork the repository.
-
-2.  Create a feature branch:
-
-    ``` bash
-    git checkout -b feature/your-feature-name
-    ```
-
-3.  Make focused changes and add or update tests where appropriate.
-
-4.  Run the relevant checks, including the frontend production build.
-
-5.  Commit your changes with a clear message.
-
-6.  Open a pull request describing the change and its impact.
-
-Please do not include credentials, private user data, or copyrighted
-media in issues or pull requests.
-
-## License
-
-No license information has been specified here. Unless a license file is
-added to the repository, all rights remain with the copyright holder and
-reuse is not automatically granted.
+```text
+              USER
+               |
+               ▼
+       NEXT.JS FRONTEND
+               |
+               ▼
+          FASTAPI
+           BACKEND
+               |
+       ┌───────┴────────┐
+       ▼                ▼
+  AI DETECTION      SHA-256 HASH
+  ONNX MODEL             |
+       |                 ▼
+       |           POLYGON AMOY
+       |           SMART CONTRACT
+       |                 |
+       └────────┬────────┘
+                ▼
+          SCAN RESULTS
+                |
+                ▼
+        CERTIFICATE VERIFY
