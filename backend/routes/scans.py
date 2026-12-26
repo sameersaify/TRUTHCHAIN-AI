@@ -1,6 +1,8 @@
 import json
 import uuid
 
+from starlette.concurrency import run_in_threadpool
+
 from fastapi import APIRouter, BackgroundTasks, Depends, File, HTTPException, UploadFile
 
 from blockchain import web3_client
@@ -48,7 +50,11 @@ async def scan_image(file: UploadFile = File(...), user_id: str = Depends(curren
     validate_image_bytes(data, file.filename)
 
     fhash = hash_file(data)                       # exact uploaded bytes
-    result = analyze_image(data, fhash)           # server-side inference only
+    result = await run_in_threadpool(
+    analyze_image,
+    data,
+    fhash,
+)  # server-side inference only  # server-side inference only
     scan_id = str(uuid.uuid4())
     calibrated = result["calibrated"]
     label = "estimated_ai_likelihood" if calibrated is not None else "uncalibrated_model_score"

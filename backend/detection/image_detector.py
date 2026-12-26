@@ -1,143 +1,101 @@
-"""Lightweight AI image detection using ONNX Runtime."""
+"""Smaug AI image detection through the Modal inference API."""
 
 import io
-from functools import lru_cache
-from pathlib import Path
+import math
 
-import numpy as np
-import onnxruntime as ort
+import httpx
 from PIL import Image, ImageOps
 
 from config import settings
 
 
+MODEL_NAME = "Smaug-AI-Image-Detector-GGUF"
+MODEL_VERSION = "gguf-q8_0"
+
 PREPROCESSING_VERSION = (
-    "CommunityForensics-INT8: "
-    "EXIF-orient, RGB, shortest-edge-440, "
-    "center-crop-384, CLIP-normalize"
+    "Official Smaug GGUF client: "
+    "EXIF-orient, RGB, 3 crops"
 )
-
-MODEL_NAME = "CommunityForensics-DeepfakeDet-ViT-INT8"
-MODEL_VERSION = "onnx-int8-v1"
-
-
-@lru_cache(maxsize=1)
-def _get_detector():
-    """Load the ONNX model once and reuse it."""
-
-    model_path = (
-        Path(__file__).resolve().parent
-        / "models"
-        / "model_int8.onnx"
-    )
-
-    if not model_path.exists():
-        raise RuntimeError(
-            f"ONNX model not found: {model_path}"
-        )
-
-    print("Loading lightweight ONNX AI detector...")
-
-    options = ort.SessionOptions()
-    options.intra_op_num_threads = 1
-    options.inter_op_num_threads = 1
-    options.execution_mode = (
-        ort.ExecutionMode.ORT_SEQUENTIAL
-    )
-
-    session = ort.InferenceSession(
-        str(model_path),
-        sess_options=options,
-        providers=["CPUExecutionProvider"],
-    )
-
-    print("ONNX AI detector loaded successfully!")
-
-    return session
-
-
-def _preprocess_image(image: Image.Image) -> np.ndarray:
-    """Prepare an image using the model's documented preprocessing."""
-
-    image = image.convert("RGB")
-
-    width, height = image.size
-
-    scale = 440 / min(width, height)
-
-    new_width = int(width * scale)
-    new_height = int(height * scale)
-
-    image = image.resize(
-        (new_width, new_height),
-        Image.Resampling.BICUBIC,
-    )
-
-    left = (new_width - 384) // 2
-    top = (new_height - 384) // 2
-
-    image = image.crop(
-        (left, top, left + 384, top + 384)
-    )
-
-    array = np.asarray(
-        image,
-        dtype=np.float32,
-    ) / 255.0
-
-    mean = np.array(
-        [0.4815, 0.4578, 0.4082],
-        dtype=np.float32,
-    )
-
-    std = np.array(
-        [0.2686, 0.2613, 0.2758],
-        dtype=np.float32,
-    )
-
-    array = (array - mean) / std
-
-    array = array.transpose(2, 0, 1)
-
-    array = np.expand_dims(array, axis=0)
-
-    return np.ascontiguousarray(array)
 
 
 def analyze_image(data: bytes, file_hash_hex: str) -> dict:
-    """Analyze uploaded image bytes using ONNX Runtime."""
+    """Send image bytes to the remote Smaug inference service."""
 
     if settings.detector_mode != "real":
         raise RuntimeError(
-            "Real detector requested, but "
-            "DETECTOR_MODE is not set to real."
+            "Real detector requested, but DETECTOR_MODE is not real."
         )
 
-    session = _get_detector()
+    api_url = settings.smaug_api_url
+    api_key = settings.smaug_api_key
 
-    with Image.open(io.BytesIO(data)) as img:
-        image = ImageOps.exif_transpose(img)
-        input_array = _preprocess_image(image)
+    if not api_url or not api_key:
+        raise RuntimeError(
+            "Smaug API configuration is missing. "
+            "Set SMAUG_API_URL and SMAUG_API_KEY."
+        )
 
-    output = session.run(
-        None,
-        {"pixel_values": input_array},
-    )[0]
+    # Validate and normalize the uploaded image before sending it.
+    try:
+        with Image.open(io.BytesIO(data)) as img:
+            image = ImageOps.exif_transpose(img).convert("RGB")
 
-    logit = float(output[0, 0])
+            output = io.BytesIO()
+            image.save(output, format="PNG")
+            image_bytes = output.getvalue()
 
-    # Convert the model's logit into an AI/fake score.
-    if logit >= 0:
-        raw_score = 1.0 / (1.0 + np.exp(-logit))
-    else:
-        exp_value = np.exp(logit)
-        raw_score = exp_value / (1.0 + exp_value)
+    except Exception as exc:
+        raise ValueError("Invalid image supplied for Smaug detection.") from exc
 
-    raw_score = float(raw_score)
+    try:
+        response = httpx.post(
+            api_url,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+            },
+            files={
+                "file": ("image.png", image_bytes, "image/png"),
+            },
+            data={
+                "crops": "3",
+            },
+            timeout=httpx.Timeout(
+                900.0,
+                connect=30.0,
+            ),
+        )
 
-    if not 0 <= raw_score <= 1:
+        response.raise_for_status()
+        result = response.json()
+
+    except httpx.TimeoutException as exc:
+        raise RuntimeError(
+            "Smaug inference service timed out."
+        ) from exc
+
+    except httpx.HTTPStatusError as exc:
+        raise RuntimeError(
+            f"Smaug API returned HTTP {exc.response.status_code}."
+        ) from exc
+
+    except (httpx.RequestError, ValueError) as exc:
+        raise RuntimeError(
+            "Could not communicate with the Smaug inference service."
+        ) from exc
+
+    if not isinstance(result, dict) or result.get("success") is not True:
+        raise RuntimeError("Smaug inference was unsuccessful.")
+
+    try:
+        raw_score = float(result["ai_probability"])
+    except (KeyError, TypeError, ValueError) as exc:
         raise ValueError(
-            "ONNX model returned an invalid score."
+            "Smaug returned an invalid response."
+        ) from exc
+
+    if not math.isfinite(raw_score) or not 0 <= raw_score <= 1:
+        raise ValueError(
+            "Smaug returned an invalid AI probability."
         )
 
     return {
@@ -149,8 +107,6 @@ def analyze_image(data: bytes, file_hash_hex: str) -> dict:
         },
         "raw_score": round(raw_score, 6),
         "calibrated": None,
-        "calibration_version": (
-            "not_independently_calibrated"
-        ),
+        "calibration_version": "not_independently_calibrated",
         "raw_output": [],
     }

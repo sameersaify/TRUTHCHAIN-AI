@@ -11,3 +11,11 @@ typechain-types/
 .env.*
 !.env.example
 backend/data/*.db
+
+# Local Smaug test images
+modal-smaug/ai-test.png
+modal-smaug/test-image.jpg
+
+# Local detector backups (not used by the active backend)
+backend/detection/image_detector_onnx_backup.py
+backend/detection/image_detector_smaug_backup.py

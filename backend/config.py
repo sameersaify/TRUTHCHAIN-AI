@@ -21,6 +21,8 @@ class Settings:
     supabase_jwt_secret: str = os.getenv("SUPABASE_JWT_SECRET", "")
 
     detector_mode: str = os.getenv("DETECTOR_MODE", "demo")
+    smaug_api_url: str = os.getenv("SMAUG_API_URL", "")
+    smaug_api_key: str = os.getenv("SMAUG_API_KEY", "")
     model_id: str = os.getenv("MODEL_ID", "")
     model_version: str = os.getenv("MODEL_VERSION", "unversioned")
     ai_label: str = os.getenv("AI_LABEL", "")
